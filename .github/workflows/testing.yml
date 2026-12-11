@@ -14,6 +14,10 @@ jobs:
   python-unit-tests:
     name: Python Unit Tests
     runs-on: ubuntu-22.04
+    # Dependabot-triggered pull_request runs get a read-only GITHUB_TOKEN and
+    # no access to Actions secrets, so CI_ACTION_SSH_PRIV_KEY is unavailable here.
+    # Therefore, don't run unit tests for dependabot-triggered pull requests.
+    if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
       - name: Clone repo
         uses: actions/checkout@v3
